@@ -64,6 +64,21 @@
   * 子组件的操作派发(调用`store.dispatch()`)一个action对象(包含type以及其他数据)
   * reducer利用接收的action以及旧的state按照预先定义的规则更新store中的state
   * 使用store.subscribe()监听state变化，一旦state变化就重新render
+  ```
+    const reducer = (state=0,action)=>{
+      switch(action.type){
+        case 'add':
+          return (state + action.data);
+        default:
+          return state;
+      }
+    }
+
+    const store = createStore(reducer)
+
+    //store.dispatch({type:'add',data:1})
+    //store.subscribe(()=>{render()})
+  ```
 <br>
 
 #### 3. Redux
