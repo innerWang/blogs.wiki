@@ -34,6 +34,30 @@
  * 即为trigger/on 发布订阅模式
  * 一个组件监听某个事件，另一组件触发相同事件并传参，即可实现两个组件的通信
  * 缺点：事件容易越来越多，不易控制代码复杂度，且对事件不好统一管理
+```
+var money = {
+  mount: 100000
+}
+var fnLists = {}
+var eventHub = {
+  trigger(eventName,data){
+    let  fnList= fnLists[eventName]
+    if(!fnList){return}
+    for(let i=0;i<fnList.length;i++){
+      fnList[i](data)
+    }
+  },
+  on(eventName,fn){
+    if(!fnLists[eventName]){
+      fnLists[eventName]=[]
+    }
+    fnLists[eventName].push(fn)
+  }
+}
+
+//eventHub.on('我要花钱',(data)=>{money.mount-=data;})
+//eventHub.trigger('我要花钱',100)
+```
 
  ###### 2.2.2 使用Redux
 
