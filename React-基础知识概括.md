@@ -30,38 +30,40 @@
 * 子组件传递数据给父组件时，需要父组件事先定义一个函数，并通过props传给子组件，子组件在特定时机调用此函数，函数的传入参数即可作为传入的数据
 
 ##### 2.2 任意组件通信
- ###### 2.2.1 使用EventHub
- * 即为trigger/on 发布订阅模式
- * 一个组件监听某个事件，另一组件触发相同事件并传参，即可实现两个组件的通信
- * 缺点：事件容易越来越多，不易控制代码复杂度，且对事件不好统一管理
-```
-let money = {
-  mount: 100000
-}
-let fnLists = {}
-let eventHub = {
-  trigger(eventName,data){
-    let  fnList= fnLists[eventName]
-    if(!fnList){return}
-    for(let i=0;i<fnList.length;i++){
-      fnList[i](data)
-    }
-  },
-  on(eventName,fn){
-    if(!fnLists[eventName]){
-      fnLists[eventName]=[]
-    }
-    fnLists[eventName].push(fn)
+###### 2.2.1 使用EventHub
+  * 即为trigger/on 发布订阅模式
+  * 一个组件监听某个事件，另一组件触发相同事件并传参，即可实现两个组件的通信
+  * 缺点：事件容易越来越多，不易控制代码复杂度，且对事件不好统一管理
+  ```
+  let money = {
+    mount: 100000
   }
-}
+  let fnLists = {}
+  let eventHub = {
+    trigger(eventName,data){
+      let  fnList= fnLists[eventName]
+      if(!fnList){return}
+      for(let i=0;i<fnList.length;i++){
+        fnList[i](data)
+      }
+    },
+    on(eventName,fn){
+      if(!fnLists[eventName]){
+        fnLists[eventName]=[]
+      }
+      fnLists[eventName].push(fn)
+    }
+  }
 
-//eventHub.on('我要花钱',(data)=>{money.mount-=data;})
-//eventHub.trigger('我要花钱',100)
-```
+  //eventHub.on('我要花钱',(data)=>{money.mount-=data;})
+  //eventHub.trigger('我要花钱',100)
+  ```
 
- ###### 2.2.2 使用Redux
-
-
+###### 2.2.2 使用Redux
+  * 根据定义的reducer方法创建store,reducer方法为纯函数，根据原先的state以及接收到的action返回新的state
+  * 子组件的操作派发(调用`store.dispatch()`)一个action对象(包含type以及其他数据)
+  * reducer利用接收的action以及旧的state按照预先定义的规则更新store中的state
+  * 使用store.subscribe()监听state变化，一旦state变化就重新render
 <br>
 
 #### 3. Redux
