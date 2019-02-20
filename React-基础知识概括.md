@@ -35,11 +35,11 @@
  * 一个组件监听某个事件，另一组件触发相同事件并传参，即可实现两个组件的通信
  * 缺点：事件容易越来越多，不易控制代码复杂度，且对事件不好统一管理
 ```
-var money = {
+let money = {
   mount: 100000
 }
-var fnLists = {}
-var eventHub = {
+let fnLists = {}
+let eventHub = {
   trigger(eventName,data){
     let  fnList= fnLists[eventName]
     if(!fnList){return}
